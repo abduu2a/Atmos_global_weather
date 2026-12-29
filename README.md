@@ -13,7 +13,7 @@ for database demonstrations; it no longer limits worldwide discovery.
 2. Open the extracted folder containing `go.mod` and `start-windows.bat`.
 3. Double-click **start-windows.bat** and keep its window open.
 4. Open **http://localhost:8080**. The default screen is **World weather**.
-5. Choose **Ethiopia**, search **Jijiga**, select the intended result, and view weather.
+5. Choose **Ethiopia**, search **DireDawa**, select the intended result, and view weather.
 6. Press **Ctrl+C** in the terminal to stop the coordinator and source services.
 
 The Windows x64 executable is included. For illustrated setup, open
