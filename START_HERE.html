@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start here · Global Weather Forecasting Database</title>
+  <style>
+    :root{--ink:#122b43;--muted:#547084;--teal:#087f83;--line:#d8e5e9;--soft:#eef6f6;--paper:#fff}
+    *{box-sizing:border-box}body{margin:0;background:#eef3f7;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:#006d76;text-underline-offset:3px}a:focus-visible{outline:3px solid #e4ad39;outline-offset:4px}
+    .wrap{max-width:1060px;margin:auto;padding:42px 30px 64px}.hero{background:#142f48;color:#fff;border-radius:24px;padding:42px 44px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:290px;height:290px;border-radius:50%;border:48px solid #285568;right:-130px;top:-90px;opacity:.6;pointer-events:none}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:750;color:#9ee2d8;margin:0 0 14px}h1{font-size:clamp(31px,5vw,46px);line-height:1.12;margin:0 0 20px;letter-spacing:-.04em;max-width:720px;position:relative;z-index:1}
+    .lede{color:#d6e5ed;font-size:17px;max-width:730px;margin:0;position:relative;z-index:1}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}.chip{border:1px solid #527082;border-radius:999px;padding:5px 12px;font-size:12px;color:#e3f2f1}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px;margin-top:22px;box-shadow:0 5px 16px #1b394105}
+    .section-label{color:var(--teal);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;margin:0 0 7px}h2{font-size:25px;line-height:1.25;letter-spacing:-.025em;margin:0 0 18px}h3{font-size:18px;margin:0 0 10px}p{margin:0 0 15px}.muted{color:var(--muted)}
+    .steps{list-style:none;margin:22px 0 0;padding:0;counter-reset:step}.steps li{display:grid;grid-template-columns:36px 1fr;column-gap:15px;margin:0 0 19px;counter-increment:step}.steps li:before{content:counter(step);display:grid;place-items:center;width:34px;height:34px;background:#e4f3ef;color:#08756f;border-radius:50%;font-weight:800}.steps strong{display:block;margin-bottom:4px}.steps p{margin:0;color:var(--muted)}
+    code{font-family:Consolas,Monaco,monospace;background:#edf3f6;border-radius:5px;padding:2px 5px;font-size:.94em}pre{background:#122d43;color:#e0f0f6;padding:19px 21px;border-radius:12px;overflow:auto;line-height:1.7;font-size:13px;margin:18px 0}pre code{background:none;padding:0;color:inherit}
+    .notice{background:#fff5df;border-left:4px solid #dda630;border-radius:8px;padding:15px 18px;color:#604c20;margin:22px 0 0}.notice p{margin:0}.callout{background:var(--soft);border-left:4px solid var(--teal);padding:17px 20px;border-radius:9px;margin-top:20px}.callout p:last-child{margin-bottom:0}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.grid>.panel{height:calc(100% - 22px)}.url{display:inline-block;background:var(--teal);color:white;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:700}.url:hover{background:#06686c}
+    table{width:100%;border-collapse:collapse;font-size:14px;margin-top:15px}th{text-align:left;background:#f0f6f8;color:#34546a;font-size:12px;letter-spacing:.025em}th,td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:650;width:28%}.table-scroll{overflow:auto}ul{padding-left:21px;margin:10px 0}li{margin:7px 0}.small{font-size:13px}.footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}
+    @media(max-width:720px){.wrap{padding:18px 14px 35px}.hero{padding:29px 24px;border-radius:18px}.panel{padding:24px 20px;border-radius:15px}.grid{grid-template-columns:1fr;gap:0}.grid>.panel{height:auto}h2{font-size:23px}td:first-child{width:34%}}
+    @media print{body{background:white}.wrap{max-width:none;padding:0}.hero{background:#fff;color:#142f48;border:1px solid #9caeb9}.lede,.eyebrow,.chip{color:#34546a}.hero:after{display:none}.panel{break-inside:avoid;box-shadow:none}.url{background:white;color:#087f83;border:1px solid}.footer{margin-top:15px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Go · Distributed database project</p>
+    <h1>Global Weather<br>Forecasting Database</h1>
+    <p class="lede">Search cities worldwide, choose a country or enter coordinates, and view current weather with a seven-day forecast. Save selected city history into three regional databases for centralized queries and analysis.</p>
+    <div class="chips"><span class="chip">Worldwide city search</span><span class="chip">250 country / territory entries</span><span class="chip">3 independent sources</span><span class="chip">Offline demo included</span></div>
+  </header>
+
+  <section class="panel" aria-labelledby="windows-title">
+    <p class="section-label">The easiest way to start</p>
+    <h2 id="windows-title">Windows: extract, launch, open.</h2>
+    <ol class="steps">
+      <li><div><strong>Extract the entire ZIP.</strong><p>Right-click the downloaded file and choose <b>Extract All</b>. Do not run the program from inside the ZIP preview.</p></div></li>
+      <li><div><strong>Open the project folder.</strong><p>You should see <code>go.mod</code>, <code>README.md</code>, and <code>start-windows.bat</code> together. This ZIP places these files directly in the extracted folder.</p></div></li>
+      <li><div><strong>Double-click <code>start-windows.bat</code>.</strong><p>The launcher runs the included Windows executable. Keep its terminal window open while you work.</p></div></li>
+      <li><div><strong>Open the dashboard.</strong><p>Once the terminal shows that the server is ready, open the address below. The World weather page loads first; select a country and search a city such as Jijiga.</p></div></li>
+    </ol>
+    <a class="url" href="http://localhost:8080">Open http://localhost:8080 ↗</a>
+    <div class="callout"><p><strong>Stop the app:</strong> return to the launcher window and press <b>Ctrl+C</b>. This stops the coordinator and its child source services.</p><p class="small">The bundled Windows x64 executable needs no Go, Python, Node.js, XAMPP, or Docker. Install Go only if you want to run or rebuild the source.</p></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="demo-title">
+      <p class="section-label">Mode 01</p><h2 id="demo-title">Simple local demo</h2>
+      <p>Three separate source processes each own a separate SQLite database. Their table names, column names, units, and timestamp formats differ.</p>
+      <ul><li>Start with the Windows launcher or <code>go run . demo</code>.</li><li>Data remains in <code>data/</code> after stopping.</li><li>The sample database views work without internet.</li><li>Use it to practice queries, optimization, and failure recovery.</li></ul>
+    </section>
+    <section class="panel" aria-labelledby="docker-title">
+      <p class="section-label">Mode 02</p><h2 id="docker-title">Three database engines</h2>
+      <p>Use Docker for SQLite, PostgreSQL, and MySQL running behind the same regional interfaces.</p>
+      <pre><code>docker compose up --build</code></pre>
+      <p class="small muted">Run from the folder containing <code>compose.yaml</code>. Wait for healthy services, then open the same dashboard address. Stop with <code>docker compose down</code>; named volumes retain the records.</p>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="source-title">
+    <p class="section-label">For editing and building the code</p><h2 id="source-title">Run the Go source</h2>
+    <p>Install a current supported Go release from <a href="https://go.dev/doc/install">go.dev/doc/install</a>, then close and reopen PowerShell. The bundled executable was built with Go 1.27.4. Worldwide discovery and live requests need internet.</p>
+    <pre><code>cd "C:\Users\user\Downloads\Global_Weather_Worldwide"
+dir go.mod
+go run . demo</code></pre>
+    <p>If the extracted folder is elsewhere, adjust the first command. <code>dir go.mod</code> must find the supplied file before you run Go. The supplied <code>vendor/</code> directory contains the pinned dependencies, so the source builds without module downloads.</p>
+    <p><strong>Linux or macOS:</strong> enter the project folder and run <code>sh start-unix.sh</code>. To check the code, run <code>go test ./...</code> and <code>go vet ./...</code>.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="tour-title">
+    <p class="section-label">A useful first tour</p><h2 id="tour-title">Try these six actions</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Action</th><th>What to look for</th></tr></thead>
+      <tbody>
+        <tr><td>Search worldwide</td><td>In World weather choose a country, search a city, and view current conditions and seven forecast days. Use coordinates for a missing place name.</td></tr>
+        <tr><td>Save a city</td><td>Click Save history to database, then View saved records. Your geo-ID city becomes queryable with normalized units and provider provenance.</td></tr>
+        <tr><td>Compare query plans</td><td>Check equivalent results, transferred rows, per-source work, and measured median duration. The supplied sources include disclosed demo delays.</td></tr>
+        <tr><td>Inspect an overlap</td><td>London, Cairo, and Sydney have observations in more than one source. The coordinator chooses a consistent winner.</td></tr>
+        <tr><td>Test recovery</td><td>Disable one source in the Sources page, run a query, read partial/stale warnings, then restore it.</td></tr>
+        <tr><td>Open forecasts</td><td>Compare the local educational baseline with the separately labelled optional live provider lookup.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="notice"><p><strong>Know what the data represents.</strong> Fresh databases and the bundled CSV examples contain synthetic teaching records. Your own CSV datasets can be imported with explicit origin labels and provenance. No national agency database is connected automatically. The local forecast is an educational model. The separate live view displays Open-Meteo model forecasts and needs internet.</p></div>
+  </section>
+
+  <section class="panel" aria-labelledby="help-title">
+    <p class="section-label">If something does not start</p><h2 id="help-title">Quick fixes</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Cannot find <code>go.mod</code></td><td>Open the extracted folder containing the launcher. <code>go.mod</code> must be beside the launcher; do not create a new module in the parent directory.</td></tr>
+        <tr><td><code>go</code> is not recognized</td><td>Use the supplied executable through the launcher, or install Go and reopen PowerShell.</td></tr>
+        <tr><td>Browser cannot connect</td><td>Check the launcher is still running and read its output. Use <code>http://localhost:8080</code>, including <code>http</code>.</td></tr>
+        <tr><td>Address already in use</td><td>Stop an earlier copy of this project. The default ports are 8080, 8091, 8092, and 8093.</td></tr>
+        <tr><td>Old sample dates</td><td>Persistence is intentional. To create a new sample period, stop the app, rename <code>data/</code> as a backup, and launch again.</td></tr>
+        <tr><td>Live lookup failed</td><td>Check internet access and try again later. The offline synthetic database demo remains usable.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="docs-title">
+    <p class="section-label">Prepare your project report and defense</p><h2 id="docs-title">Documentation included</h2>
+    <p><a href="docs/PROJECT_GUIDE.html"><strong>Open the complete offline project guide →</strong></a></p>
+    <p><strong>Import your own records:</strong> read <a href="docs/IMPORTING.md">the CSV import guide</a> or the import section of the offline project guide. Three synthetic legacy-format examples are supplied under <code>examples/import/</code>.</p>
+    <p>The <a href="docs/WORLDWIDE.md">worldwide workflow guide</a> explains country coverage, city saving and data origins. The complete report contains rendered architecture, ER, sequence, and component diagrams, database mappings, assignment traceability, API documentation, testing instructions, and defense notes. It opens directly in your browser without internet or a Markdown extension.</p>
+    <p class="muted"><a href="README.md">README.md</a> covers setup and the project structure. Original Markdown documents and editable diagram sources remain in <code>docs/</code>. Read the supplied verification report to distinguish completed checks from the full-engine checklist.</p>
+  </section>
+  <footer class="footer">Global Weather Forecasting Database · Academic DDBMS project · Go services and an embedded browser dashboard</footer>
+</main>
+</body>
+</html>

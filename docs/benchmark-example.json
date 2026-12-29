@@ -1,0 +1,153 @@
+{
+  "naive": {
+    "rows": [],
+    "stats": {
+      "duration_ms": 266.378,
+      "sources_queried": 3,
+      "rows_transferred": 3816,
+      "bytes_transferred": 1493765,
+      "rows_returned": 24,
+      "conflicts_resolved": 0,
+      "cache_hits": 0,
+      "rejected_rows": 3,
+      "partial": false
+    },
+    "plan": [
+      {
+        "source_id": "africa",
+        "engine": "sqlite",
+        "status": "ok",
+        "rows": 1008,
+        "bytes": 385083,
+        "duration_ms": 50.799,
+        "pushed_predicates": [],
+        "cache_hit": false,
+        "cache_stale": false,
+        "attempts": 1,
+        "rejected": 1,
+        "sql": "SELECT l.station_id,l.city_name,l.country_name,l.country_code,l.continent,l.latitude,l.longitude,o.observed_utc,o.air_c,o.humidity_pct,o.wind_ms,o.rain_mm,o.quality_score,o.is_synthetic,o.data_provenance FROM met_observation o JOIN station l ON l.station_id=o.station_id ORDER BY o.observed_utc,l.station_id"
+      },
+      {
+        "source_id": "eurasia",
+        "engine": "sqlite",
+        "status": "ok",
+        "rows": 1512,
+        "bytes": 590835,
+        "duration_ms": 106.004,
+        "pushed_predicates": [],
+        "cache_hit": false,
+        "cache_stale": false,
+        "attempts": 1,
+        "rejected": 1,
+        "sql": "SELECT l.site_code,l.municipality,l.nation,l.iso2,l.region,l.lat,l.lon,o.epoch_s,o.temperature_k,o.humidity_fraction,o.wind_knots,o.precipitation_mm,o.reliability,o.simulated,o.data_provenance FROM legacy_reading o JOIN legacy_site l ON l.site_code=o.site_code ORDER BY o.epoch_s,l.site_code"
+      },
+      {
+        "source_id": "americas",
+        "engine": "sqlite",
+        "status": "ok",
+        "rows": 1296,
+        "bytes": 517847,
+        "duration_ms": 109.369,
+        "pushed_predicates": [],
+        "cache_hit": false,
+        "cache_stale": false,
+        "attempts": 1,
+        "rejected": 1,
+        "sql": "SELECT l.loc_key,l.place_name,l.country_label,l.country_iso,l.world_region,l.lat_deg,l.lon_deg,o.valid_utc,o.temp_f,o.rel_humidity,o.wind_mph,o.rain_inches,o.qc_rating,o.simulated,o.data_provenance FROM wx_report o JOIN wx_location l ON l.loc_key=o.loc_key ORDER BY o.valid_utc,l.loc_key"
+      }
+    ],
+    "warnings": [
+      "africa rejected 1 invalid legacy row(s).",
+      "eurasia rejected 1 invalid legacy row(s).",
+      "americas rejected 1 invalid legacy row(s)."
+    ],
+    "conflicts": [],
+    "generated_at": "2026-12-04T09:05:49.374070971Z",
+    "query": {
+      "city": "geo-1252416",
+      "country": "BT",
+      "continent": "",
+      "since": "2026-12-03T09:00:00Z",
+      "until": "2026-12-04T08:00:00Z"
+    },
+    "strategy": "naive"
+  },
+  "note": "Median of 3 paired, alternating, cache-bypassed trials after warm-up. Transfers are measured JSON body bytes. Configurable injected per-source latency is included (demo defaults: 40/70/90 ms); this is a controlled teaching experiment, not a production performance guarantee.",
+  "optimized": {
+    "rows": [],
+    "stats": {
+      "duration_ms": 72.791,
+      "sources_queried": 1,
+      "rows_transferred": 24,
+      "bytes_transferred": 12769,
+      "rows_returned": 24,
+      "conflicts_resolved": 0,
+      "cache_hits": 0,
+      "rejected_rows": 0,
+      "partial": false
+    },
+    "plan": [
+      {
+        "source_id": "africa",
+        "engine": "sqlite",
+        "status": "skipped",
+        "rows": 0,
+        "bytes": 0,
+        "duration_ms": 0,
+        "pushed_predicates": [],
+        "cache_hit": false,
+        "cache_stale": false,
+        "attempts": 0,
+        "rejected": 0
+      },
+      {
+        "source_id": "eurasia",
+        "engine": "sqlite",
+        "status": "ok",
+        "rows": 24,
+        "bytes": 12769,
+        "duration_ms": 72.492,
+        "pushed_predicates": [
+          "city",
+          "country",
+          "since",
+          "until"
+        ],
+        "cache_hit": false,
+        "cache_stale": false,
+        "attempts": 1,
+        "rejected": 0,
+        "sql": "SELECT l.site_code,l.municipality,l.nation,l.iso2,l.region,l.lat,l.lon,o.epoch_s,o.temperature_k,o.humidity_fraction,o.wind_knots,o.precipitation_mm,o.reliability,o.simulated,o.data_provenance FROM legacy_reading o JOIN legacy_site l ON l.site_code=o.site_code WHERE l.site_code IN (?) AND l.iso2 IN (?) AND o.epoch_s>=? AND o.epoch_s<=? ORDER BY o.epoch_s,l.site_code"
+      },
+      {
+        "source_id": "americas",
+        "engine": "sqlite",
+        "status": "skipped",
+        "rows": 0,
+        "bytes": 0,
+        "duration_ms": 0,
+        "pushed_predicates": [],
+        "cache_hit": false,
+        "cache_stale": false,
+        "attempts": 0,
+        "rejected": 0
+      }
+    ],
+    "warnings": [],
+    "conflicts": [],
+    "generated_at": "2026-12-04T09:05:49.035108434Z",
+    "query": {
+      "city": "geo-1252416",
+      "country": "BT",
+      "continent": "",
+      "since": "2026-12-03T09:00:00Z",
+      "until": "2026-12-04T08:00:00Z"
+    },
+    "strategy": "optimized"
+  },
+  "row_reduction_pct": 99.37106918238993,
+  "same_results": true,
+  "speedup": 3.6594908711241776,
+  "transfer_reduction_pct": 99.14518013208236,
+  "trials": 3
+}

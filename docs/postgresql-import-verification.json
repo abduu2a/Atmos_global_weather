@@ -1,0 +1,36 @@
+{
+  "engine": "PostgreSQL 17.12",
+  "import_rows": 144,
+  "tokyo_query_rows": 72,
+  "health": {
+    "data_kind": "synthetic",
+    "engine": "postgres",
+    "external_record_count": 0,
+    "failure_controls": false,
+    "failure_enabled": false,
+    "id": "eurasia",
+    "latency_ms": 0,
+    "latest_by_city": {
+      "london": "2026-12-03T23:00:00Z",
+      "tokyo": "2026-12-03T23:00:00Z"
+    },
+    "latest_observed_at": "2026-12-03T23:00:00Z",
+    "name": "eurasia",
+    "record_count": 144,
+    "status": "healthy",
+    "synthetic": true,
+    "synthetic_record_count": 144
+  },
+  "replacement": {
+    "source_id": "eurasia",
+    "engine": "postgres",
+    "mode": "replace-source",
+    "data_kind": "synthetic",
+    "rows_imported": 144,
+    "rows_removed": 144,
+    "total_rows": 144,
+    "latest_observed_at": "2026-12-03T23:00:00Z",
+    "provenance": "Synthetic PostgreSQL CSV integration fixture"
+  },
+  "passed": true
+}

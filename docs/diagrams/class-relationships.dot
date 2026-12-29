@@ -1,0 +1,17 @@
+digraph Components {
+graph [rankdir=TB, bgcolor="transparent", pad="0.25", nodesep="0.5", ranksep="0.7", fontname="Arial"];
+node [shape=plain, fontname="Arial", fontsize=10];
+edge [color="#5b7d8c", arrowsize=0.7, fontname="Arial", fontsize=9];
+query [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#b8ced8"><TR><TD BGCOLOR="#e7eff4"><B>model.Query</B></TD></TR><TR><TD ALIGN="LEFT">City, Country, Continent : string</TD></TR><TR><TD ALIGN="LEFT">Since, Until : time.Time</TD></TR></TABLE>>];
+engine [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#b8ced8"><TR><TD BGCOLOR="#d8efea"><B>federation.Engine</B></TD></TR><TR><TD ALIGN="LEFT">sources · city registry · cache · circuits</TD></TR><TR><TD ALIGN="LEFT">Query() · Health()</TD></TR><TR><TD ALIGN="LEFT">ToggleFailure()</TD></TR></TABLE>>];
+service [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#b8ced8"><TR><TD BGCOLOR="#e7eff4"><B>source.Service</B></TD></TR><TR><TD ALIGN="LEFT">one local DB + legacy adapter</TD></TR><TR><TD ALIGN="LEFT">Handler() · Close()</TD></TR></TABLE>>];
+result [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#b8ced8"><TR><TD BGCOLOR="#e7eff4"><B>model.SourceResult</B></TD></TR><TR><TD ALIGN="LEFT">Rows : Observation[]</TD></TR><TR><TD ALIGN="LEFT">Scanned, Rejected : int</TD></TR><TR><TD ALIGN="LEFT">Engine, SourceID, SQL</TD></TR><TR><TD ALIGN="LEFT">Pushdown : bool</TD></TR></TABLE>>];
+observation [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#b8ced8"><TR><TD BGCOLOR="#fff1d7"><B>model.Observation</B></TD></TR><TR><TD ALIGN="LEFT">CityID, SourceID, ObservedAt</TD></TR><TR><TD ALIGN="LEFT">TemperatureC, HumidityPct</TD></TR><TR><TD ALIGN="LEFT">WindKmh, PrecipMM, Quality</TD></TR><TR><TD ALIGN="LEFT">IsSynthetic, Provenance</TD></TR></TABLE>>];
+{rank=same; query; engine;}
+{rank=same; service; result;}
+query -> engine [label="input filter"];
+engine -> service [label="HTTP request"];
+service -> result [label="normalizes local rows"];
+result -> observation [label="contains"];
+observation -> engine [label="reconciles city + UTC time", constraint=false];
+}

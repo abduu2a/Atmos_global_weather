@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d36">
+  <meta name="description" content="Worldwide city and coordinate weather search with current conditions, forecasts, and independent regional weather databases.">
+  <title>Atmos · Global Weather Forecasting Database</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-query" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6m-4-16-2 20"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-5 4 3 5-8"/></symbol>
+ <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M16 6.5h2M16 17.5h2"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C7 2 3 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-1-1-5-2-10 1Zm0 0v15"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5.6 7a8 8 0 0 1 13.7-1.1L20 7M4 17l.7 1.1A8 8 0 0 0 18.4 17"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.7-9.9 7 7 0 0 1 13.4 1.3A4.5 4.5 0 0 1 18.5 18Z"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.01"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 14a4.5 4.5 0 0 1-.6-8.9 6 6 0 0 1 11.5 1A4 4 0 0 1 18 14M7 17l-1 3m6-3-1 3m6-3-1 3"/></symbol>
+ <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></symbol>
+ <symbol id="i-storm" viewBox="0 0 24 24"><path d="M6 14a4.5 4.5 0 0 1-.6-8.9 6 6 0 0 1 11.5 1A4 4 0 0 1 18 14M13 12l-4 6h4l-2 5 6-8h-4l2-3"/></symbol>
+</svg>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="#world" aria-label="Atmos world weather"><span class="brand-mark"><svg class="icon"><use href="#i-globe"/></svg></span><span>atmos<span class="brand-dot">.</span></span></a>
+ <div class="brand-subtitle">GLOBAL WEATHER DATABASE</div>
+ <div class="nav-group-label">WORKSPACE</div>
+ <nav aria-label="Main navigation">
+  <a class="nav-link active" href="#world" data-page="world"><svg class="icon"><use href="#i-globe"/></svg>World weather<span class="nav-active-dot"></span></a>
+  <a class="nav-link" href="#overview" data-page="overview"><svg class="icon"><use href="#i-grid"/></svg>Database overview</a>
+  <a class="nav-link" href="#query" data-page="query"><svg class="icon"><use href="#i-query"/></svg>Federated query</a>
+  <a class="nav-link" href="#forecasts" data-page="forecasts"><svg class="icon"><use href="#i-chart"/></svg>Forecasts</a>
+  <a class="nav-link" href="#sources" data-page="sources"><svg class="icon"><use href="#i-server"/></svg>Sources & recovery</a>
+  <a class="nav-link" href="#guide" data-page="guide"><svg class="icon"><use href="#i-book"/></svg>Project guide</a>
+ </nav>
+ <div class="sidebar-bottom">
+  <div class="network-label"><span class="status-dot" id="network-dot"></span><span id="network-status">Connecting to network</span></div>
+  <div class="sidebar-info">Independent databases.<br>One connected view.</div>
+  <div class="sidebar-version"><span>DDBMS PROJECT</span><span>GO / SQL</span></div>
+ </div>
+</aside>
+<div class="app-shell">
+ <header class="topbar">
+  <div class="topbar-left"><button id="mobile-menu" class="icon-button mobile-only" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button><span class="breadcrumb">Workspace</span><span class="breadcrumb-divider">/</span><span id="page-breadcrumb">World weather</span></div>
+  <div class="topbar-right"><span class="utc-clock" id="utc-clock"></span><span id="mode-badge" class="badge badge-neutral">Loading</span><span class="avatar" aria-label="Academic project">GW</span></div>
+ </header>
+ <main id="main-content" tabindex="-1">
+  <div id="global-error" class="notice notice-error" role="alert" hidden></div>
+  <div id="data-banner" class="data-banner"><svg class="icon"><use href="#i-info"/></svg><span id="data-note">Connecting to your distributed weather network…</span><a href="#guide">About the data <span aria-hidden="true">↗</span></a></div>
+  <div class="dataset-context" id="dataset-context" hidden><span id="dataset-window">Reading stored observation dates…</span><span id="dataset-origin">Checking data origin…</span></div>
+
+  <section id="page-world" class="page" aria-labelledby="world-title">
+   <header class="world-hero">
+    <div><div class="eyebrow">YOUR WORLD, IN WEATHER</div><h1 id="world-title">Find weather.<br><span>Anywhere.</span></h1><p>Search cities across countries and territories. Explore current conditions and the week ahead, then save a city’s model history to your regional database.</p><div class="world-hero-tags"><span><svg class="icon"><use href="#i-globe"/></svg>Worldwide place search</span><span><svg class="icon"><use href="#i-chart"/></svg>7-day outlook</span><span><svg class="icon"><use href="#i-server"/></svg>Save & query history</span></div></div>
+    <div class="world-coverage-card"><svg class="icon"><use href="#i-globe"/></svg><strong id="world-country-count">—</strong><span>countries & territories<br>in the location filter</span><small>Search by name or coordinates</small></div>
+   </header>
+   <div id="world-error" class="notice notice-error" role="alert" hidden></div>
+   <div id="world-country-error" class="notice notice-error" role="alert" hidden></div>
+   <button id="world-retry-countries" class="button button-secondary" type="button" hidden>Reload country list</button>
+   <form id="world-search-form" class="panel world-search-panel">
+    <div class="world-search-heading"><div><h2>Where would you like to explore?</h2><p id="world-search-hint">Choose a country to narrow the search, or search worldwide.</p></div><span class="badge badge-teal">LIVE PROVIDER DATA</span></div>
+    <div class="world-search-fields"><label>Country or territory<select id="world-country"><option value="">All countries and territories</option></select></label><div class="world-city-field"><label for="world-city-search">City or place name</label><div class="search-input-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="world-city-search" type="search" minlength="2" maxlength="160" placeholder="Try Jijiga, Istanbul, São Paulo…" autocomplete="off" required aria-describedby="world-coverage-note"></div></div><button id="world-search-button" type="submit" class="button button-primary"><svg class="icon"><use href="#i-search"/></svg>Search cities</button></div>
+    <div class="world-examples"><span>Try a place</span><button type="button" data-world-example="Dire Dawa" data-world-country="ET">Dire Dawa</button><button type="button" data-world-example="Jijiga" data-world-country="ET">Jijiga</button><button type="button" data-world-example="Mogadishu" data-world-country="SO">Mogadishu</button><button type="button" data-world-example="Istanbul" data-world-country="TR">Istanbul</button><button type="button" data-world-example="Tokyo" data-world-country="JP">Tokyo</button></div>
+    <p id="world-coverage-note" class="world-coverage-note">Search uses the provider’s worldwide place index. If a small settlement is missing, use its coordinates below. Weather is retrieved when you choose a location; new provider requests need internet.</p>
+   </form>
+   <details class="panel world-coordinate-panel" id="world-coordinate-details"><summary><svg class="icon"><use href="#i-globe"/></svg>Use latitude and longitude<span>For a location without a search result</span></summary><form id="world-coordinate-form"><div class="world-coordinate-fields"><label>Latitude<input id="world-latitude" type="number" min="-90" max="90" step="any" placeholder="9.6009" required></label><label>Longitude<input id="world-longitude" type="number" min="-180" max="180" step="any" placeholder="41.8501" required></label><button id="world-coordinate-button" class="button button-secondary" type="submit">View weather<svg class="icon"><use href="#i-arrow"/></svg></button></div><p>Latitude: −90 to 90. Longitude: −180 to 180. Coordinates identify a location directly; the country filter applies only to place-name searches.</p></form></details>
+   <div class="world-results-heading" id="world-results-heading" hidden><h2>Matching places <span id="world-result-count" class="count-badge">0</span></h2><span id="world-results-note"></span></div>
+   <div id="world-search-results" class="world-search-results" aria-live="polite"></div>
+   <div id="world-loading" class="panel world-loading" role="status" hidden><svg class="icon rotating"><use href="#i-refresh"/></svg><span>Getting weather for <strong id="world-loading-place">your location</strong>…</span></div>
+   <button id="world-retry-weather" class="button button-secondary" type="button" hidden><svg class="icon"><use href="#i-refresh"/></svg>Retry weather</button>
+   <div id="world-weather-output" hidden>
+    <div class="world-location-heading"><div><div class="eyebrow">SELECTED LOCATION</div><h2 id="world-location-title">—</h2><p id="world-location-details">—</p></div><button id="world-refresh-weather" class="button button-secondary" type="button"><svg class="icon"><use href="#i-refresh"/></svg>Refresh weather</button></div>
+    <div class="world-conditions-grid"><article class="world-current-card"><div class="world-current-top"><span class="badge badge-light">CURRENT MODEL CONDITIONS</span><svg class="world-weather-symbol" aria-hidden="true"><use id="world-condition-icon" href="#i-cloud"/></svg></div><div id="world-temperature" class="world-temperature">—</div><div id="world-condition" class="world-condition">Conditions not available</div><div id="world-current-time" class="world-current-time">—</div><div class="world-current-bottom"><span id="world-feels-like">Feels like —</span><span>Open-Meteo</span></div></article><div class="world-metrics"><article class="panel world-metric"><span>Relative humidity</span><strong id="world-humidity">—</strong><small>At 2 metres above ground</small></article><article class="panel world-metric"><span>Wind speed</span><strong id="world-wind">—</strong><small>At 10 metres above ground</small></article><article class="panel world-metric"><span>Precipitation</span><strong id="world-precipitation">—</strong><small>For the current provider interval</small></article><article class="panel world-metric"><span>Forecast time zone</span><strong class="world-metric-text">UTC</strong><small id="world-location-zone">Location time zone not supplied</small></article></div></div>
+    <article class="panel world-daily-panel"><div class="panel-heading"><div><h2>The week ahead</h2><p>Daily temperature range & chance of precipitation · UTC days</p></div><span class="badge badge-neutral">PROVIDER FORECAST</span></div><div id="world-daily-cards" class="world-daily-cards"></div></article>
+    <article class="panel world-hourly-panel"><div class="panel-heading"><div><h2>Temperature outlook</h2><p>Next available 48 hours · Celsius · UTC</p></div><span id="world-hourly-count" class="small-label"></span></div><div id="world-chart" class="chart-wrap chart-large"></div><details class="world-hourly-details"><summary>View hourly temperature, rain probability, and wind</summary><div class="table-scroll"><table><thead><tr><th>Time (UTC)</th><th>Temperature</th><th>Rain probability</th><th>Wind</th></tr></thead><tbody id="world-hourly-table"></tbody></table></div></details></article>
+    <article class="panel world-save-panel"><div><span class="eyebrow">CONNECT WEATHER TO YOUR DATABASE</span><h2>Save this city’s model history</h2><p id="world-save-description">Retrieve available recent hourly model data, store it in the responsible regional database, and query it through the federation.</p></div><div class="world-save-actions"><button id="world-save-button" type="button" class="button button-primary"><svg class="icon"><use href="#i-server"/></svg>Save history to database</button><button id="world-open-saved" type="button" class="button button-secondary" hidden>View saved records<svg class="icon"><use href="#i-arrow"/></svg></button></div><div id="world-save-feedback" class="notice notice-info" role="status" hidden></div></article>
+    <div class="world-attribution"><p id="world-data-note">External weather model data; provider availability and coverage apply.</p><p id="world-fetch-time"></p><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data by Open-Meteo.com</a><span> · </span><a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">Place names by GeoNames</a></div>
+   </div>
+   <article id="world-welcome" class="panel world-welcome"><div class="world-welcome-icon"><svg class="icon"><use href="#i-globe"/></svg></div><div><h2>A city anywhere. A forecast in one place.</h2><p>Choose a matching place above to see its current model conditions and forecast. Your database starts with sample stations; searching the world is independent of that sample list.</p></div></article>
+  </section>
+
+  <section id="page-overview" class="page" aria-labelledby="overview-title" hidden>
+   <div class="page-heading"><div><div class="eyebrow">SAVED HISTORY & SAMPLE STATIONS</div><h1 id="overview-title">Database overview<span class="text-teal">.</span></h1><p class="page-description">Explore the records currently stored across your independent regional databases.</p></div><div class="heading-actions"><button class="button button-secondary" id="overview-refresh"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button><a class="button button-primary" href="#query">Explore data<svg class="icon"><use href="#i-arrow"/></svg></a></div></div>
+   <div class="stats-grid" id="overview-stats">
+    <div class="stat-card"><div class="stat-label">Cities in this result<svg class="icon"><use href="#i-globe"/></svg></div><div class="stat-value" id="stat-cities">—</div><div class="stat-foot" id="stat-countries">Waiting for observations</div></div>
+    <div class="stat-card"><div class="stat-label">Sources responding<svg class="icon"><use href="#i-server"/></svg></div><div class="stat-value" id="stat-sources">—</div><div class="stat-foot" id="stat-source-note">Independent source services</div></div>
+    <div class="stat-card"><div class="stat-label">Observations returned<svg class="icon"><use href="#i-query"/></svg></div><div class="stat-value" id="stat-rows">—</div><div class="stat-foot">Normalized & deduplicated · stored 24 h</div></div>
+    <div class="stat-card"><div class="stat-label">Federated query time<svg class="icon"><use href="#i-chart"/></svg></div><div class="stat-value" id="stat-latency">—</div><div class="stat-foot" id="stat-latency-note">Measured on this query</div></div>
+   </div>
+   <div class="overview-primary-grid">
+    <article class="panel map-panel">
+     <div class="panel-heading"><div><h2>Stored locations</h2><p>Saved cities and teaching stations · select a marker to inspect its history</p></div><span class="small-label"><span class="legend-dot"></span>Observation available</span></div>
+     <div class="world-map-wrap" id="world-map-wrap">
+      <svg id="world-map" viewBox="0 0 1000 500" role="img" aria-label="Schematic world map with weather stations. Select a city to view its observations.">
+       <defs><pattern id="map-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#b9cbd0" opacity=".55"/></pattern><radialGradient id="map-glow"><stop offset="0" stop-color="#e4f3ef"/><stop offset="1" stop-color="#f4f8f7"/></radialGradient></defs>
+       <rect width="1000" height="500" fill="url(#map-glow)"/><rect width="1000" height="500" fill="url(#map-dots)"/>
+       <g class="map-grid"><path d="M0 125H1000M0 250H1000M0 375H1000M250 0V500M500 0V500M750 0V500"/></g>
+       <g class="continents">
+        <path d="M33.3,66.7 L44.4,83.3 L80.6,83.3 L100.0,86.1 L125.0,97.2 L138.9,111.1 L155.6,116.7 L155.6,138.9 L166.7,155.6 L183.3,166.7 L194.4,186.1 L208.3,194.4 L227.8,205.6 L247.2,202.8 L258.3,191.7 L250.0,188.9 L236.1,172.2 L250.0,166.7 L266.7,166.7 L272.2,180.6 L277.8,180.6 L275.0,163.9 L288.9,150.0 L297.2,136.1 L313.9,127.8 L327.8,119.4 L338.9,108.3 L327.8,94.4 L305.6,86.1 L283.3,75.0 L286.1,58.3 L255.6,47.2 L216.7,50.0 L180.6,55.6 L144.4,55.6 L111.1,55.6 L80.6,52.8 L55.6,55.6Z"/>
+        <path d="M230.6,202.8 L244.4,202.8 L258.3,205.6 L266.7,219.4 L283.3,225.0 L286.1,230.6 L272.2,227.8 L258.3,213.9 L244.4,211.1Z"/>
+        <path d="M275.0,219.4 L294.4,216.7 L313.9,222.2 L333.3,227.8 L358.3,241.7 L366.7,252.8 L402.8,266.7 L394.4,291.7 L383.3,313.9 L363.9,330.6 L352.8,344.4 L333.3,363.9 L319.4,388.9 L311.1,402.8 L294.4,388.9 L291.7,361.1 L302.8,333.3 L305.6,300.0 L283.3,272.2 L275.0,255.6 L283.3,233.3Z"/>
+        <path d="M297.2,83.3 L363.9,83.3 L386.1,69.4 L438.9,50.0 L441.7,30.6 L402.8,19.4 L352.8,25.0 L325.0,38.9 L316.7,58.3Z"/>
+        <path d="M472.2,150.0 L475.0,130.6 L494.4,127.8 L486.1,116.7 L508.3,108.3 L522.2,100.0 L527.8,91.7 L519.4,88.9 L513.9,77.8 L536.1,63.9 L555.6,55.6 L580.6,52.8 L586.1,66.7 L611.1,69.4 L625.0,61.1 L669.4,55.6 L716.7,52.8 L761.1,36.1 L811.1,47.2 L858.3,50.0 L897.2,47.2 L938.9,55.6 L991.7,69.4 L983.3,83.3 L952.8,83.3 L941.7,102.8 L930.6,108.3 L919.4,88.9 L894.4,88.9 L886.1,102.8 L888.9,119.4 L872.2,130.6 L863.9,133.3 L858.3,152.8 L850.0,152.8 L844.4,138.9 L836.1,141.7 L836.1,163.9 L830.6,180.6 L811.1,191.7 L802.8,200.0 L797.2,216.7 L802.8,219.4 L791.7,227.8 L780.6,211.1 L777.8,230.6 L788.9,244.4 L783.3,247.2 L772.2,227.8 L769.4,202.8 L755.6,188.9 L741.7,191.7 L725.0,233.3 L713.9,227.8 L705.6,208.3 L691.7,186.1 L680.6,180.6 L661.1,180.6 L655.6,177.8 L641.7,205.6 L625.0,213.9 L619.4,208.3 L611.1,194.4 L600.0,169.4 L591.7,163.9 L600.0,150.0 L580.6,136.1 L572.2,138.9 L566.7,150.0 L558.3,147.2 L552.8,138.9 L544.4,136.1 L541.7,147.2 L533.3,144.4 L533.3,127.8 L522.2,127.8 L511.1,130.6 L500.0,138.9 L494.4,150.0Z"/>
+        <path d="M477.8,111.1 L483.3,100.0 L486.1,86.1 L494.4,88.9 L500.0,102.8 L505.6,105.6 L497.2,111.1Z"/>
+        <path d="M472.2,108.3 L472.2,97.2 L480.6,97.2 L483.3,105.6Z"/>
+        <path d="M433.3,72.2 L438.9,66.7 L455.6,66.7 L463.9,69.4 L450.0,75.0Z"/>
+        <path d="M452.8,147.2 L483.3,150.0 L527.8,147.2 L555.6,158.3 L569.4,163.9 L588.9,163.9 L594.4,172.2 L608.3,191.7 L619.4,216.7 L641.7,216.7 L636.1,227.8 L619.4,250.0 L611.1,280.6 L597.2,305.6 L588.9,327.8 L572.2,344.4 L550.0,347.2 L533.3,322.2 L522.2,294.4 L525.0,263.9 L513.9,238.9 L491.7,236.1 L475.0,236.1 L458.3,219.4 L452.8,191.7Z"/>
+        <path d="M636.1,286.1 L641.7,294.4 L636.1,319.4 L625.0,319.4 L622.2,311.1 L627.8,294.4Z"/>
+        <path d="M813.9,311.1 L816.7,341.7 L838.9,347.2 L861.1,338.9 L877.8,344.4 L888.9,355.6 L908.3,358.3 L925.0,330.6 L925.0,313.9 L911.1,297.2 L900.0,280.6 L883.3,283.3 L877.8,291.7 L861.1,283.3 L847.2,291.7 L838.9,302.8Z"/>
+        <path d="M902.8,363.9 L911.1,366.7 L905.6,372.2 L900.0,369.4Z"/>
+        <path d="M861.1,163.9 L863.9,155.6 L875.0,152.8 L888.9,144.4 L891.7,136.1 L888.9,133.3 L897.2,125.0 L905.6,127.8 L900.0,133.3 L894.4,138.9 L891.7,150.0 L880.6,155.6 L869.4,158.3Z"/>
+        <path d="M833.3,188.9 L836.1,180.6 L838.9,183.3 L836.1,188.9Z"/>
+        <path d="M830.6,200.0 L836.1,200.0 L841.7,211.1 L838.9,219.4 L844.4,230.6 L850.0,233.3 L850.0,222.2 L844.4,211.1 L838.9,205.6Z"/>
+        <path d="M763.9,236.1 L777.8,247.2 L794.4,266.7 L788.9,266.7 L777.8,255.6Z"/>
+        <path d="M794.4,266.7 L813.9,269.4 L819.4,272.2 L808.3,275.0 L794.4,269.4Z"/>
+        <path d="M802.8,230.6 L825.0,233.3 L830.6,247.2 L822.2,261.1 L805.6,258.3 L800.0,247.2Z"/>
+        <path d="M863.9,255.6 L888.9,255.6 L919.4,269.4 L913.9,277.8 L891.7,272.2 L875.0,261.1Z"/>
+        <path d="M980.6,344.4 L991.7,355.6 L986.1,363.9 L980.6,361.1 L983.3,352.8Z"/>
+        <path d="M980.6,363.9 L975.0,372.2 L963.9,380.6 L961.1,375.0 L972.2,366.7Z"/>
+        <path d="M266.7,188.9 L286.1,191.7 L294.4,194.4 L283.3,194.4 L269.4,191.7Z"/>
+       </g>
+       <text x="80" y="285" class="ocean-label">PACIFIC OCEAN</text><text x="365" y="260" class="ocean-label">ATLANTIC</text><text x="655" y="349" class="ocean-label">INDIAN OCEAN</text>
+       <g id="city-markers"></g>
+      </svg>
+      <div id="map-tooltip" class="map-tooltip" hidden></div>
+     </div>
+     <div class="map-footer"><span>Click a station to explore its history</span><span>SCHEMATIC MAP · UTC</span></div>
+    </article>
+    <article class="panel station-panel">
+     <div class="panel-heading"><div class="eyebrow">STATION SPOTLIGHT</div><svg class="icon text-teal"><use href="#i-cloud"/></svg></div>
+     <label class="sr-only" for="spotlight-city">Select spotlight city</label><select id="spotlight-city" class="station-select"></select>
+     <div id="spotlight-country" class="muted small">Choose a station</div>
+     <div class="station-temp" id="spotlight-temperature">—<span>°C</span></div>
+     <div class="station-tag"><span class="status-dot"></span><span id="spotlight-tag">Synthetic sample observation</span></div>
+     <div class="station-metrics"><div><span>Humidity</span><strong id="spotlight-humidity">—</strong></div><div><span>Wind</span><strong id="spotlight-wind">—</strong></div><div><span>Precipitation</span><strong id="spotlight-rain">—</strong></div></div>
+     <div class="station-footer"><span id="spotlight-source">Source: —</span><span id="spotlight-time">—</span></div>
+    </article>
+   </div>
+   <div class="overview-secondary-grid">
+    <article class="panel"><div class="panel-heading"><div><h2 id="history-title">Temperature history</h2><p>Hourly observations · Celsius · UTC</p></div><span class="badge badge-neutral">STORED 24 HOURS</span></div><div id="history-chart" class="chart-wrap"><div class="empty-state">Loading weather history…</div></div></article>
+    <article class="panel"><div class="panel-heading"><div><h2>Regional signals</h2><p>City means & educational outlook · separated by data origin</p></div></div><div id="regional-table" class="regional-table"><div class="empty-state">Loading regional signals…</div></div></article>
+   </div>
+   <div class="section-caption"><span id="overview-updated">No query completed yet</span><a href="#sources">Inspect source health <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section id="page-query" class="page" aria-labelledby="query-title" hidden>
+   <div class="page-heading"><div><div class="eyebrow">ONE QUERY. MULTIPLE DATABASES.</div><h1 id="query-title">Federated query<span class="text-teal">.</span></h1><p class="page-description">Query saved weather histories and sample records, then inspect the distributed execution plan.</p></div><a class="button button-secondary" id="query-export" href="/api/export.csv?hours=24" aria-disabled="true" title="Run a query before exporting its filters"><svg class="icon"><use href="#i-download"/></svg>Export CSV</a></div>
+   <form id="query-form" class="panel query-form">
+    <div class="filter-grid"><label>Continent<select id="query-continent"><option value="">All continents</option></select></label><label>Stored country<select id="query-country"><option value="">All countries</option></select></label><label>Stored city<select id="query-city"><option value="">All cities</option></select></label><label>History<select id="query-hours"><option value="6">Final stored 6 hours</option><option value="24" selected>Final stored 24 hours</option><option value="48">Final stored 48 hours</option><option value="72">Final stored 72 hours</option></select></label></div>
+    <details class="archive-filter"><summary>Query an archived time window <span>(UTC)</span></summary><div class="archive-fields"><label>From (UTC)<input id="query-since" type="datetime-local" step="3600" aria-describedby="archive-filter-note"></label><label>Through (UTC)<input id="query-until" type="datetime-local" step="3600" aria-describedby="archive-filter-note"></label><button type="button" id="query-clear-dates" class="button button-secondary">Use latest stored hours</button></div><p id="archive-filter-note">Leave both empty to use the history length above. Use explicit dates for imported archives. All dates here are UTC.</p></details>
+    <div class="filter-footer"><label class="strategy-label">Execution strategy<select id="query-strategy"><option value="optimized">Optimized · parallel + pushdown</option><option value="naive">Basic · sequential + central filtering</option></select></label><div class="heading-actions"><button type="button" id="benchmark-button" class="button button-secondary"><svg class="icon"><use href="#i-chart"/></svg>Compare plans</button><button type="submit" id="run-query-button" class="button button-primary"><svg class="icon"><use href="#i-query"/></svg>Run query</button></div></div>
+   </form>
+   <div id="query-warning" class="notice notice-warning" role="status" hidden></div>
+   <div id="query-origin" class="query-origin" hidden></div>
+   <article id="benchmark-panel" class="panel benchmark-panel" hidden><div class="panel-heading"><div><h2>Measured plan comparison</h2><p>The same filters, independent executions, and cache bypass for a fairer comparison.</p></div><span id="benchmark-equivalence" class="badge"></span></div><div id="benchmark-content"></div></article>
+   <div class="query-results-header"><h2>Query results <span id="query-result-count" class="count-badge">0</span></h2><div class="result-meta" id="query-result-meta">Run a query to inspect the network</div></div>
+   <article class="panel results-panel"><div class="table-scroll"><table id="observations-table"><thead><tr><th>City / country</th><th>Observed at <span>(UTC)</span></th><th>Temperature</th><th>Humidity</th><th>Wind</th><th>Rain</th><th>Source & data origin</th></tr></thead><tbody id="query-table-body"><tr><td colspan="7" class="table-empty">Your query results will appear here.</td></tr></tbody></table></div><div class="pagination"><span id="query-pagination-info">0 observations</span><div><button class="button button-small button-secondary" id="page-previous" disabled>Previous</button><button class="button button-small button-secondary" id="page-next" disabled>Next</button></div></div></article>
+   <article class="panel execution-panel"><div class="panel-heading"><div><h2>Execution plan</h2><p>Trace every participating source, its transferred records, and any partial failures.</p></div></div><div id="execution-plan"><div class="empty-state">Run a query to see its execution plan.</div></div></article>
+  </section>
+
+  <section id="page-forecasts" class="page" aria-labelledby="forecast-title" hidden>
+   <div class="page-heading"><div><div class="eyebrow">FROM HISTORY TO HORIZON</div><h1 id="forecast-title">Explore the forecast<span class="text-teal">.</span></h1><p class="page-description">Compare an educational local model with an optional external weather forecast.</p></div></div>
+   <div class="segmented-control" role="group" aria-label="Forecast data source"><button id="tab-local" class="active" aria-pressed="true">Educational model</button><button id="tab-live" aria-pressed="false">Live weather · internet required</button></div>
+   <div id="local-forecast-panel">
+    <div class="notice notice-warning"><svg class="icon"><use href="#i-info"/></svg><span id="forecast-data-notice">This educational model uses stored temperature history. Bundled history is synthetic; imported data retains its origin. Predictions are not validated for operational weather decisions.</span></div>
+    <form id="forecast-form" class="panel inline-form"><label>City<select id="forecast-city"></select></label><label>Forecast horizon<select id="forecast-hours"><option value="12">Next 12 hours</option><option value="24" selected>Next 24 hours</option><option value="48">Next 48 hours</option></select></label><label>History through (UTC, optional)<input id="forecast-until" type="datetime-local" step="3600" aria-describedby="forecast-date-note"></label><button class="button button-primary" id="forecast-button" type="submit">Generate forecast<svg class="icon"><use href="#i-arrow"/></svg></button></form>
+    <p id="forecast-date-note" class="archive-date-note">Leave the date empty to use this city’s latest stored history. Prediction timestamps start after the stored history, even when it is an older archive.</p><div id="forecast-error" class="notice notice-error" role="alert" hidden></div>
+    <div id="forecast-output" hidden><div class="stats-grid forecast-stats"><div class="stat-card"><div class="stat-label">City</div><div id="forecast-location" class="stat-value stat-value-city">—</div><div id="forecast-country" class="stat-foot">—</div></div><div class="stat-card"><div class="stat-label">History used</div><div id="forecast-history-points" class="stat-value">—</div><div class="stat-foot" id="forecast-origin">Stored hourly records</div></div><div class="stat-card"><div class="stat-label">Backtest error (MAE)</div><div id="forecast-mae" class="stat-value">—</div><div class="stat-foot" id="forecast-holdout-note">Final 24 history hours held out</div></div><div class="stat-card"><div class="stat-label">Model trend</div><div id="forecast-trend" class="stat-value">—</div><div class="stat-foot">Degrees Celsius per day</div></div></div><article class="panel"><div class="panel-heading"><div><h2>Temperature outlook</h2><p id="forecast-method">—</p></div><span id="forecast-kind-badge" class="badge badge-amber">EDUCATIONAL</span></div><div id="forecast-chart" class="chart-wrap chart-large"></div><div class="chart-note">Shading shows the model’s illustrative range. It is not a calibrated confidence interval.</div></article><div id="forecast-note" class="supporting-note"></div></div>
+   </div>
+   <div id="live-forecast-panel" hidden>
+    <div class="notice notice-info"><svg class="icon"><use href="#i-info"/></svg><span>For country filters, current conditions, and saving city histories, open <a href="#world">World weather</a>. This quick lookup also searches worldwide. Weather forecasts are supplied by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> and are separate from the sample database. Network availability and provider limits apply.</span></div>
+    <form id="live-search-form" class="panel live-search-form"><label for="live-search">Find a city anywhere in the world</label><div class="search-row"><div class="search-input-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="live-search" type="search" placeholder="Try Tokyo, London, Nairobi…" minlength="2" maxlength="100" required></div><button id="live-search-button" class="button button-primary" type="submit">Search cities</button></div></form>
+    <div id="live-error" class="notice notice-error" role="alert" hidden></div><div id="live-search-results" class="live-search-results"></div>
+    <article id="live-weather-output" class="panel" hidden><div class="panel-heading"><div><h2 id="live-location-title">Live forecast</h2><p id="live-location-subtitle">Provider forecast · UTC</p></div><span class="badge badge-teal">EXTERNAL FORECAST</span></div><div id="live-chart" class="chart-wrap chart-large"></div><div class="table-scroll"><table><thead><tr><th>Time (UTC)</th><th>Temperature</th><th>Rain probability</th><th>Wind</th></tr></thead><tbody id="live-weather-table"></tbody></table></div><div class="provider-attribution" id="live-attribution">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></article>
+   </div>
+  </section>
+
+  <section id="page-sources" class="page" aria-labelledby="sources-title" hidden>
+   <div class="page-heading"><div><div class="eyebrow">DISTRIBUTED BY DESIGN</div><h1 id="sources-title">Sources & recovery<span class="text-teal">.</span></h1><p class="page-description">Independent services, different schemas, and transparent failure handling.</p></div><button id="sources-refresh" class="button button-secondary"><svg class="icon"><use href="#i-refresh"/></svg>Check health</button></div>
+   <div id="sources-error" class="notice notice-error" hidden></div><div id="sources-grid" class="sources-grid"><div class="panel empty-state">Loading source health…</div></div>
+   <article class="panel recovery-guide"><div class="panel-heading"><div><h2>Try a controlled failure</h2><p>The local demo exposes reversible failure controls so you can examine resilience.</p></div><span id="admin-mode-label" class="badge badge-neutral">Checking controls</span></div><div class="steps-grid"><div><span class="step-number">01</span><h3>Run a global query</h3><p>Open Federated query and run an optimized query with all locations selected.</p></div><div><span class="step-number">02</span><h3>Pause a source</h3><p>Use “Simulate failure” on one source, then run the same query again.</p></div><div><span class="step-number">03</span><h3>Inspect partial results</h3><p>Read the warning and execution plan. Fresh results from healthy sources remain available; any fallback is explicitly marked.</p></div><div><span class="step-number">04</span><h3>Restore and retry</h3><p>Restore the source, allow any circuit cooldown to pass, then query again to verify recovery.</p></div></div><a class="text-link" href="#query">Open query workspace <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+   <article class="panel"><div class="panel-heading"><div><h2>Legacy schema integration</h2><p>Source wrappers translate local formats into one canonical observation.</p></div></div><div class="table-scroll"><table><thead><tr><th>Source</th><th>Local values</th><th>Canonical values</th><th>Database engine</th></tr></thead><tbody id="schema-table"></tbody></table></div><div class="chart-note" id="engine-mode-note"></div></article>
+  </section>
+
+  <section id="page-guide" class="page" aria-labelledby="guide-title" hidden>
+   <div class="page-heading"><div><div class="eyebrow">BUILT TO EXPLAIN THE CONCEPTS</div><h1 id="guide-title">Project guide<span class="text-teal">.</span></h1><p class="page-description">Global Weather Forecasting Database · Go · Distributed Database Management Systems</p></div></div>
+   <article class="panel guide-intro"><div><span class="badge badge-teal">THE ASSIGNMENT</span><h2>Many organizations.<br>One centralized query.</h2><p>Meteorological organizations store weather records in different systems. This project shows how a federation can query those systems without forcing every organization to use the same schema.</p></div><div class="architecture-stack" aria-label="System architecture"><div class="architecture-client">Dashboard & REST clients</div><span aria-hidden="true">↓</span><div class="architecture-federator">Go federation service<span>Plan · route · normalize · reconcile</span></div><span aria-hidden="true">↓</span><div class="architecture-sources"><div>Africa<span>Source wrapper</span></div><div>Eurasia<span>Source wrapper</span></div><div>Americas<span>Source wrapper</span></div></div><div class="architecture-databases">Three independently managed databases</div></div></article>
+   <div class="guide-cards"><article class="panel guide-card"><span class="guide-chapter">MULTI-DATABASE SYSTEMS</span><h2>Heterogeneous multi-database systems</h2><p>Each service owns its schema and data. The full distributed setup combines SQLite, PostgreSQL, and MySQL; the easy demo uses separate SQLite databases with different schemas.</p><a href="#sources" class="text-link">Inspect the sources <span aria-hidden="true">↗</span></a></article><article class="panel guide-card"><span class="guide-chapter">DATABASE INTEGRATION</span><h2>One common schema</h2><p>Adapters map local field names, temperatures, wind units, and timestamps to canonical records. Provenance remains attached. Duplicate city-and-time records are resolved consistently.</p><a href="#query" class="text-link">View normalized data <span aria-hidden="true">↗</span></a></article><article class="panel guide-card"><span class="guide-chapter">QUERY EXECUTION</span><h2>Distributed query optimization</h2><p>The optimized plan prunes irrelevant sources, pushes filters into source SQL, and queries sources concurrently. Compare it with sequential retrieval and central filtering using measured timings and transferred rows.</p><a href="#query" class="text-link">Compare query plans <span aria-hidden="true">↗</span></a></article></div>
+   <article class="panel guide-data"><div class="panel-heading"><div><h2>Understand the data</h2><p>Every output should be interpreted in the context of its origin.</p></div></div><div class="data-explanation-grid"><div><span class="badge badge-amber">SYNTHETIC SAMPLE DATA</span><h3>Distributed database demonstration</h3><p>The bundled observations are generated fixtures for cities around the world. They demonstrate integration, joins, deduplication, filtering, and fault handling. Their geographic coverage does not make them measured global weather.</p></div><div><span class="badge badge-neutral">EDUCATIONAL PREDICTION</span><h3>A transparent forecasting pipeline</h3><p>The local forecast uses consecutive hourly temperature history and reports a backtest metric. Synthetic and imported histories are labeled; mixed-origin training is rejected. It is useful for explaining how an integrated dataset feeds a model. It is not trained or validated for real weather decisions.</p></div><div><span class="badge badge-teal">EXTERNAL LIVE FORECAST</span><h3>Worldwide weather, on demand</h3><p>World weather searches across countries and territories with Open-Meteo and GeoNames. Coordinates handle places missing from the name index. Saving a named city routes its recent model history to a regional database with external origin and provider provenance. Internet is needed for new provider requests.</p></div></div></article>
+   <article class="panel guide-demo"><div class="panel-heading"><div><h2>A five-minute presentation</h2><p>A suggested path through the project for your demonstration.</p></div></div><ol class="demo-list"><li><strong>Find a city worldwide.</strong><span>Choose a country, search for a city beyond the sample stations, and inspect its current model conditions. Save its history, then open the stored records.</span></li><li><strong>Query a single city.</strong><span>Choose Dire Dawa or London, run an optimized query, and explain the canonical units.</span></li><li><strong>Compare both plans.</strong><span>Inspect result equivalence, execution time, and transferred rows. Performance depends on filters, latency, and the machine.</span></li><li><strong>Demonstrate a failed source.</strong><span>Pause a source, query again, explain the partial-result warning, then restore it.</span></li><li><strong>Connect integration to forecasting.</strong><span>Generate an educational forecast and distinguish it from an optional live provider forecast.</span></li></ol></article>
+   <div class="supporting-note">The ZIP includes setup instructions, architecture and ER diagrams, schema mappings, API documentation, tests, and CSV import examples. Use the importer to load each source’s native legacy format; origin and provenance remain visible in query results. All dashboard timestamps are shown in UTC.</div>
+  </section>
+  <footer class="app-footer"><span>ATMOS / GLOBAL WEATHER FORECASTING DATABASE</span><span>Go-powered federation · Academic project</span></footer>
+ </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

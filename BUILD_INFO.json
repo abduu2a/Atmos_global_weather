@@ -1,0 +1,41 @@
+{
+  "project": "Global Weather Forecasting Database — Worldwide Edition",
+  "release": "3.0.0",
+  "packaged_date": "2026-12-04",
+  "go_toolchain": "go1.27.4",
+  "minimum_source_go": "1.23",
+  "cgo_enabled": false,
+  "vendored_dependencies": true,
+  "default_screen": "World weather",
+  "country_entries": 250,
+  "iso_assigned_country_territory_entries": 249,
+  "provider_country_extensions": [
+    "XK"
+  ],
+  "worldwide_discovery": "Open-Meteo/GeoNames place-name search with country filtering; geographic coordinate weather fallback",
+  "storage": "User-selected identified places, up to 72 complete past provider model hours per save; independent native regional SQL databases; geo-ID upsert",
+  "binaries": [
+    {
+      "path": "bin/weather-linux-amd64",
+      "bytes": 12628128,
+      "sha256": "9bd4b6fd310d8bf91c8c7fec4bfa57f29d2a6b1c1e41dd9b96facea0212d80bf"
+    },
+    {
+      "path": "bin/weather-windows-amd64.exe",
+      "bytes": 12901888,
+      "sha256": "97169f08d080a18def97d827bda3543085fab9eb45cfcf5e70833f3224828580"
+    }
+  ],
+  "windows_executable_status": "cross-compiled windows/amd64; not executed on Windows here",
+  "linux_executable_status": "Go source and integrated Linux build executed with actual-provider API and UI tests",
+  "default_mode": "Coordinator and three autonomous SQLite source processes with distinct legacy schemas",
+  "full_engine_mode": "Docker Compose SQLite + PostgreSQL 16 + MySQL 8.4",
+  "external_engine_verification": "PostgreSQL 17.12 schema, normalization, query, persistence and worldwide city upsert tests passed; exact Docker stack/MySQL runtime not executed",
+  "verification_file": "docs/VERIFICATION.md",
+  "live_e2e_cities": [
+    "Jijiga (ET)",
+    "Thimphu (BT)",
+    "Quito (EC)"
+  ],
+  "zip_layout": "go.mod, launchers, bin, vendor and docs at archive root"
+}

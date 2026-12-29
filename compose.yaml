@@ -1,0 +1,132 @@
+# Academic local deployment. Only the dashboard is published to the host.
+# Named volumes preserve each database independently across restarts.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: weather
+      POSTGRES_PASSWORD: weather_dev
+      POSTGRES_DB: weather
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weather -d weather"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev
+      MYSQL_DATABASE: weather
+      MYSQL_USER: weather
+      MYSQL_PASSWORD: weather_dev
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot_dev --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  africa-source:
+    build: .
+    command:
+      - source
+      - -id
+      - africa
+      - -engine
+      - sqlite
+      - -dsn
+      - /app/data/africa.db
+      - -addr
+      - :8091
+      - -latency-ms
+      - "40"
+      - -allow-failure
+      - -admin-token
+      - local-demo-token
+    volumes:
+      - africa-data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8091/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  eurasia-source:
+    build: .
+    command:
+      - source
+      - -id
+      - eurasia
+      - -engine
+      - postgres
+      - -dsn
+      - postgres://weather:weather_dev@postgres:5432/weather?sslmode=disable
+      - -addr
+      - :8092
+      - -latency-ms
+      - "70"
+      - -allow-failure
+      - -admin-token
+      - local-demo-token
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8092/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  americas-source:
+    build: .
+    command:
+      - source
+      - -id
+      - americas
+      - -engine
+      - mysql
+      - -dsn
+      - weather:weather_dev@tcp(mysql:3306)/weather?parseTime=true
+      - -addr
+      - :8093
+      - -latency-ms
+      - "90"
+      - -allow-failure
+      - -admin-token
+      - local-demo-token
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8093/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  server:
+    build: .
+    command: ["server", "-config", "/app/configs/distributed.json", "-addr", ":8080"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      africa-source:
+        condition: service_healthy
+      eurasia-source:
+        condition: service_healthy
+      americas-source:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/api/meta"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  africa-data:
+  postgres-data:
+  mysql-data:

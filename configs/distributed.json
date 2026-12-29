@@ -1,0 +1,10 @@
+{
+  "mode": "distributed",
+  "admin_enabled": true,
+  "admin_token": "local-demo-token",
+  "sources": [
+    {"id":"africa","name":"Africa regional archive","engine":"sqlite","url":"http://africa-source:8091","continents":["Africa","Europe"]},
+    {"id":"eurasia","name":"Euro-Asia legacy network","engine":"postgres","url":"http://eurasia-source:8092","continents":["Africa","Europe","Asia","Oceania"]},
+    {"id":"americas","name":"Americas & Pacific archive","engine":"mysql","url":"http://americas-source:8093","continents":["Europe","North America","South America","Oceania"]}
+  ]
+}

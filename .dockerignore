@@ -1,0 +1,8 @@
+.git
+bin
+data
+*.zip
+*.log
+coverage.out
+test-results
+node_modules

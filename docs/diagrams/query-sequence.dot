@@ -1,0 +1,39 @@
+digraph Sequence {
+  graph [rankdir=TB, bgcolor="transparent", pad="0.25", nodesep="0.6", ranksep="0.48", splines=polyline, fontname="Arial"];
+  node [fontname="Arial", shape=point, width=0.025, height=0.025, label="", color="#8ba4b1", group=""];
+  edge [fontname="Arial", fontsize=10, color="#466d80", arrowsize=0.7];
+  u0 [shape=box, width=1.6, height=0.5, label="User / browser", style="rounded,filled", fillcolor="#14354e", fontcolor="white", color="#14354e", group="u"];
+  c0 [shape=box, width=1.9, height=0.5, label="Go coordinator", style="rounded,filled", fillcolor="#14354e", fontcolor="white", color="#14354e", group="c"];
+  s0 [shape=box, width=2.1, height=0.5, label="Selected source\nparallel per source", style="rounded,filled", fillcolor="#14354e", fontcolor="white", color="#14354e", group="s"];
+  d0 [shape=box, width=1.9, height=0.5, label="Legacy database", style="rounded,filled", fillcolor="#14354e", fontcolor="white", color="#14354e", group="d"];
+  {rank=same; u0; c0; s0; d0;}
+  u0 -> c0 -> s0 -> d0 [style=invis, weight=100];
+  u1 [group="u"]; c1 [group="c"]; s1 [group="s"]; d1 [group="d"];
+  u2 [group="u"]; c2 [group="c", shape=box, width=1.9, label="Validate + prune", style="rounded,filled", fillcolor="#d9efea", color="#79b3a8", fontname="Arial", fontsize=10]; s2 [group="s"]; d2 [group="d"];
+  u3 [group="u"]; c3 [group="c"]; s3 [group="s"]; d3 [group="d"];
+  u4 [group="u"]; c4 [group="c"]; s4 [group="s"]; d4 [group="d"];
+  u5 [group="u"]; c5 [group="c"]; s5 [group="s"]; d5 [group="d"];
+  u6 [group="u"]; c6 [group="c"]; s6 [group="s", shape=box, width=2.1, label="Validate + normalize", style="rounded,filled", fillcolor="#d9efea", color="#79b3a8", fontname="Arial", fontsize=10]; d6 [group="d"];
+  u7 [group="u"]; c7 [group="c"]; s7 [group="s"]; d7 [group="d"];
+  u8 [group="u"]; c8 [group="c", shape=box, width=1.9, label="Reconcile + warnings", style="rounded,filled", fillcolor="#d9efea", color="#79b3a8", fontname="Arial", fontsize=10]; s8 [group="s"]; d8 [group="d"];
+  u9 [group="u"]; c9 [group="c"]; s9 [group="s"]; d9 [group="d"];
+  {rank=same; u1; c1; s1; d1;}
+  {rank=same; u2; c2; s2; d2;}
+  {rank=same; u3; c3; s3; d3;}
+  {rank=same; u4; c4; s4; d4;}
+  {rank=same; u5; c5; s5; d5;}
+  {rank=same; u6; c6; s6; d6;}
+  {rank=same; u7; c7; s7; d7;}
+  {rank=same; u8; c8; s8; d8;}
+  {rank=same; u9; c9; s9; d9;}
+  u0 -> u1 -> u2 -> u3 -> u4 -> u5 -> u6 -> u7 -> u8 -> u9 [style=dashed, color="#b8c8d0", arrowhead=none, weight=50];
+  c0 -> c1 -> c2 -> c3 -> c4 -> c5 -> c6 -> c7 -> c8 -> c9 [style=dashed, color="#b8c8d0", arrowhead=none, weight=50];
+  s0 -> s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7 -> s8 -> s9 [style=dashed, color="#b8c8d0", arrowhead=none, weight=50];
+  d0 -> d1 -> d2 -> d3 -> d4 -> d5 -> d6 -> d7 -> d8 -> d9 [style=dashed, color="#b8c8d0", arrowhead=none, weight=50];
+  u1 -> c1 [label="1. City / time filter", constraint=false];
+  c3 -> s3 [label="2. Canonical predicate", constraint=false];
+  s4 -> d4 [label="3. Parameterized SQL", constraint=false];
+  d5 -> s5 [label="4. Legacy rows", constraint=false];
+  s7 -> c7 [label="5. Rows or failure", constraint=false];
+  c9 -> u9 [label="6. Rows, plan, status", constraint=false];
+}

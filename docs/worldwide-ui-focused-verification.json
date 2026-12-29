@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "countryEntries": 250,
+  "checks": [
+    "world page is default; complete local country list; no initial provider calls",
+    "world search sends country filter and displays geographical disambiguation",
+    "current conditions; 7-day cards; hourly chart; null values retained; fetched/cache times",
+    "save named city, refresh metadata, label saved options, preselect stored query and forecast",
+    "coordinate lookup including zero coordinates; save disabled without named city",
+    "invalid coordinate refused before provider request",
+    "no matches offer spelling, country, and coordinate recovery",
+    "out-of-order searches cannot overwrite the new country/city results",
+    "provider failure shows error, no fake weather, retry recovers",
+    "country list can recover from temporary failure",
+    "existing database overview remains functional; saved and sample locations are distinct",
+    "actual basic and optimized sample query plans still match",
+    "guide, navigation, mobile menu, and escape preserved"
+  ],
+  "browserErrors": [],
+  "limits": "DOM behavior tested with happy-dom. Provider weather, worldwide search, save receipt and refreshed saved catalog are explicit fixtures. Legacy queries/benchmark use a real Go backend. Pixel layout not rendered."
+}

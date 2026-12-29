@@ -1,0 +1,29 @@
+digraph Architecture {
+  graph [rankdir=TB, bgcolor="transparent", pad="0.25", nodesep="0.3", ranksep="0.65", fontname="Arial", fontsize=12];
+  node [shape=box, style="rounded,filled", fillcolor="#eef6f7", color="#a7c5cf", fontname="Arial", fontsize=11, margin="0.18,0.13"];
+  edge [color="#618191", arrowsize=0.7, fontname="Arial", fontsize=9];
+  browser [label="Worldwide search + DB dashboard\ncurrent weather · queries · forecasts", fillcolor="#14354e", fontcolor="white", color="#14354e"];
+  coordinator [label="Go coordinator\nvalidate · plan · query concurrently\nnormalize results · resolve overlaps", fillcolor="#d5efea", color="#54a79d"];
+  africa [label="Africa source service\nindependent process + adapter"];
+  eurasia [label="Eurasia source service\nindependent process + adapter"];
+  americas [label="Americas / Pacific source\nindependent process + adapter"];
+  sqlite [shape=cylinder, label="SQLite\nstation\nmet_observation", fillcolor="#fff5df", color="#d5b463"];
+  postgres [shape=cylinder, label="PostgreSQL\nlegacy_site\nlegacy_reading", fillcolor="#fff5df", color="#d5b463"];
+  mysql [shape=cylinder, label="MySQL\nwx_location\nwx_report", fillcolor="#fff5df", color="#d5b463"];
+  forecast [label="Educational forecast\nseasonal daily baseline\n+ regional 24-hour outlook", fillcolor="#f1ecfa", color="#b3a5d1"];
+  live [label="Open-Meteo + GeoNames APIs\nworldwide discovery / weather / history", fillcolor="#f7f9fb", color="#bac8d2"];
+  browser -> coordinator [label="one HTTP API"];
+  coordinator -> africa [label="query / history save"];
+  coordinator -> eurasia [label="query / history save"];
+  coordinator -> americas [label="query / history save"];
+  africa -> sqlite [label="native SQL / upsert"];
+  eurasia -> postgres [label="native SQL / upsert"];
+  americas -> mysql [label="native SQL / upsert"];
+  coordinator -> forecast [label="integrated history", style=dashed];
+  coordinator -> live [label="on-demand internet", style=dashed];
+  {rank=same; africa; eurasia; americas;}
+  {rank=same; sqlite; postgres; mysql;}
+  {rank=same; forecast; live;}
+  sqlite -> forecast [style=invis];
+  mysql -> live [style=invis];
+}

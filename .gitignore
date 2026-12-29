@@ -1,0 +1,7 @@
+/data/
+/bin/
+*.log
+coverage.out
+/test-results/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+=== RUN   TestExternalDatabases
+=== RUN   TestExternalDatabases/PostgreSQL
+    integration_test.go:64: Engine version: PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+    integration_test.go:137: PASS: dialect DDL/indexes, seed, canonical conversion, pushdown, time bounds, validation, persistent restart (1440 rows)
+    integration_test.go:138: PASS: dynamic worldwide city upsert, idempotent refresh, canonical query and stored provenance
+=== RUN   TestExternalDatabases/MySQL
+    integration_test.go:28: WEATHER_TEST_MYSQL_DSN is not set; external database integration not exercised
+--- PASS: TestExternalDatabases (0.15s)
+    --- PASS: TestExternalDatabases/PostgreSQL (0.15s)
+    --- SKIP: TestExternalDatabases/MySQL (0.00s)
+PASS
+ok  	globalweather/internal/source	0.150s

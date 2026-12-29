@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "actual country registry and default World weather page",
+    "actual provider city search restricted to Ethiopia",
+    "real current conditions, seven daily forecasts, hourly graph, and fetch timestamp",
+    "real provider history saved to actual regional SQL database",
+    "refreshed saved geo-ID selection and real 72-row federated query",
+    "educational forecast uses the newly saved external city history"
+  ],
+  "errors": [],
+  "limits": "Real provider HTTP and real distributed source database operations, driven through happy-dom; pixel layout not rendered.",
+  "countryEntries": 250,
+  "providerLocationID": "333795",
+  "city": "Jijiga",
+  "currentTemperature": "25.3 °C",
+  "saveReceiptText": "Saved 72 hourly records for Jijiga in Africa regional archive. Saved Open-Meteo weather model history in the regional legacy database. This is external model data, not station measurements. Repeat saves update the same city/hour keys. Query this geo-ID to keep it distinct from synthetic sample cities."
+}
